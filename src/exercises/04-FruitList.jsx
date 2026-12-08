@@ -1,6 +1,8 @@
 // Referensi PDF: Slide 20–21 (Merender Daftar dari Array dengan .map() & Pentingnya Prop key)
 // TODO 1: Import { useState } dari 'react'
 
+import { useState } from "react";
+
 const initialFruits = [
   { id: 1, name: 'Apel' },
   { id: 2, name: 'Mangga' },
@@ -11,8 +13,8 @@ const extraFruitNames = ['Pisang', 'Anggur', 'Semangka', 'Melon', 'Stroberi'];
 
 function FruitList() {
   // TODO 1: Simpan initialFruits ke dalam state menggunakan useState
-  // const [fruits, setFruits] = useState(initialFruits);
-  const fruits = initialFruits;
+  const [fruits, setFruits] = useState(initialFruits);
+
 
   // TODO 3 (Bonus): Buat fungsi handleAddFruit untuk menambah buah secara immutable
   // Tips: Jangan pakai fruits.push(...), gunakan spread operator [...fruits, newFruit]
@@ -20,6 +22,7 @@ function FruitList() {
     const nextName = extraFruitNames[(fruits.length - initialFruits.length) % extraFruitNames.length];
     const _newFruit = { id: Date.now(), name: nextName };
     // Panggil setFruits([...fruits, _newFruit]);
+    setFruits([...fruits, _newFruit]);
   };
 
   return (
@@ -39,7 +42,6 @@ function FruitList() {
       </div>
 
       {/* TODO 2: Ganti daftar statis di bawah dengan fruits.map() */}
-      {/* Contoh:
         <ul className="fruit-list">
           {fruits.map((fruit) => (
             <li key={fruit.id} className="fruit-item">
@@ -48,12 +50,6 @@ function FruitList() {
             </li>
           ))}
         </ul>
-      */}
-      <ul className="fruit-list">
-        <li className="fruit-item">
-          <span>(Belum memakai .map() — coba render {fruits.length} buah di sini)</span>
-        </li>
-      </ul>
     </div>
   );
 }

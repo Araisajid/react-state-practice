@@ -2,21 +2,22 @@
 // TODO 1: Import { useState } dari 'react'
 // Contoh: import { useState } from 'react';
 
+import { useState } from "react";
+
 function Counter() {
   // TODO 1: Ganti variabel biasa ini dengan useState(0)
-  // const [count, setCount] = useState(0);
-  const count = 0;
+  const [count, setCount] = useState(0);
 
   // TODO 2: Buat fungsi handler untuk menambah, mengurangi, dan mereset nilai state
-  // const handleIncrement = () => {
-  //   setCount(count + 1);
-  // };
-  // const handleDecrement = () => {
-  //   setCount(count - 1);
-  // };
-  // const handleReset = () => {
-  //   setCount(0);
-  // };
+   function handleIncrement() {
+     setCount(count + 1);
+   };
+  function handleDecrement() {
+    setCount(count - 1);
+   };
+  function handleReset () {
+    setCount(0);
+   };
 
   return (
     <div className="demo-card center-card">
@@ -32,13 +33,13 @@ function Counter() {
       <div className="btn-group">
         {/* TODO 3: Hubungkan setiap tombol dengan event onClick */}
         {/* Contoh: <button type="button" className="btn btn-secondary" onClick={handleDecrement}>Kurangi (-)</button> */}
-        <button type="button" className="btn btn-secondary">
+        <button type="button" className="btn btn-secondary"  onClick={handleDecrement}>
           Kurangi (-)
         </button>
-        <button type="button" className="btn btn-outline">
+        <button type="button" className="btn btn-outline"  onClick={handleReset}>
           Reset
         </button>
-        <button type="button" className="btn btn-primary">
+        <button type="button" className="btn btn-primary" onClick={handleIncrement}>
           Tambah (+)
         </button>
       </div>

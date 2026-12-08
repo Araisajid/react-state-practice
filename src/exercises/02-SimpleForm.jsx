@@ -1,32 +1,32 @@
 // Referensi PDF: Slide 13–15 (Bekerja dengan Form: Controlled Components)
 // TODO 1: Import { useState } dari 'react'
 
+import { useState } from "react";
+
 function SimpleForm() {
   // TODO 1: Buat state 'name' untuk nilai input (awal '') dan 'submittedName' untuk pesan hasil submit (awal '')
-  // const [name, setName] = useState('');
-  // const [submittedName, setSubmittedName] = useState('');
-  const name = '';
-  const submittedName = '';
-
+  const [name, setName] = useState('');
+  const [submittedName, setSubmittedName] = useState('');
+  
   // TODO 2: Buat handler untuk event 'onChange'
-  // const handleInputChange = (event) => {
-  //   setName(event.target.value);
-  // };
+  function handleInputChange (event) {
+    setName(event.target.value);
+  };
 
   // TODO 3: Buat handler untuk event 'onSubmit'
   // Jangan lupa panggil event.preventDefault() agar halaman tidak me-refresh!
-  // const handleSubmit = (event) => {
-  //   event.preventDefault();
-  //   if (!name.trim()) return;
-  //   setSubmittedName(name.trim());
-  // };
+  function handleSubmit (event) {
+    event.preventDefault();
+    if (!name.trim()) return;
+    setSubmittedName(name.trim());
+  };
 
   return (
     <div className="demo-card">
       <h3>Form Sederhana (Controlled Component)</h3>
 
       {/* TODO 4: Hubungkan form dengan onSubmit={handleSubmit} */}
-      <form className="stack-form">
+      <form className="stack-form" onSubmit={handleSubmit}>
         <div className="field">
           <label htmlFor="student-name">Nama:</label>
           {/* TODO 4: Jadikan input terkontrol dengan menambahkan value={name} dan onChange={handleInputChange} */}
@@ -37,6 +37,7 @@ function SimpleForm() {
             className="input"
             placeholder="Ketik namamu..."
             autoComplete="name"
+            onChange={handleInputChange}
           />
         </div>
 
